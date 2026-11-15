@@ -36,7 +36,7 @@ in
         experimental = true;
       };
     };
-    virtualisation.enable = true;
+    virtualisation.enable = false;
     networking = {
       enable = true;
       interfaces."10-lan" = "enp1s0";
@@ -44,17 +44,17 @@ in
         exitNode.enable = true;
       };
     };
-    containers = {
-      linkwarden = {
-        enable = true;
-        dataDir = "${cfg.storage}/containers/linkwarden/data";
-        postgres.dataDir = "${cfg.storage}/containers/linkwarden/pg_data";
-      };
-      freshrss = {
-        enable = true;
-        configDir = "${cfg.storage}/containers/freshrss/config";
-      };
-    };
+    # containers = {
+    #   linkwarden = {
+    #     enable = true;
+    #     dataDir = "${cfg.storage}/containers/linkwarden/data";
+    #     postgres.dataDir = "${cfg.storage}/containers/linkwarden/pg_data";
+    #   };
+    #   freshrss = {
+    #     enable = true;
+    #     configDir = "${cfg.storage}/containers/freshrss/config";
+    #   };
+    # };
     services = {
       adguardhome.enable = true;
       caddy.enable = true;
