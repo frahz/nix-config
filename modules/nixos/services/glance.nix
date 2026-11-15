@@ -23,7 +23,7 @@ let
         (mkSite "Forgejo" "git.${rdomain}" "di:forgejo")
         (mkSite "Miniflux" "rss.${rdomain}" "di:miniflux")
         (mkSite "Home Assistant" "home.${rdomain}" "di:home-assistant")
-        (mkSite "Linkwarden" "lw.${rdomain}" "di:linkwarden.png")
+        (mkSite "Linkding" "links.${rdomain}" "di:linkding")
         (mkSite "Papra" "documents.${rdomain}" "di:papra")
         (mkSite "Valetudo" "valetudo.${rdomain}" "di:valetudo")
       ];
