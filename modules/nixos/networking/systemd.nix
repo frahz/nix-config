@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   # systemd DNS resolver daemon
   services.resolved = {
@@ -17,8 +18,11 @@
     };
   };
   systemd = {
-    # allow for the system to boot without waiting for the network interfaces are online
-    network.wait-online.enable = false;
+    # Wait for network interfaces to be online only on servers.
+    network.wait-online = {
+      enable = config.casa.profiles.server.enable;
+      timeout = 45;
+    };
 
     services = {
       # https://github.com/systemd/systemd/blob/e1b45a756f71deac8c1aa9a008bd0dab47f64777/NEWS#L13
