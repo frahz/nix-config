@@ -30,8 +30,9 @@ in
     services.kavita = {
       enable = true;
       dataDir = "${storage}/containers/kavita";
-      tokenKeyFile = config.sops.secrets.kavita.path;
+      credentials.token_key = config.sops.secrets.kavita.path;
       settings = {
+        TokenKey = "@token_key@";
         Port = cfg.port;
         IpAddresses = cfg.host;
       };
