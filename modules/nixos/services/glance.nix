@@ -22,7 +22,7 @@ let
       sites = [
         (mkSite "Forgejo" "git.${rdomain}" "di:forgejo")
         (mkSite "Miniflux" "rss.${rdomain}" "di:miniflux")
-        (mkSite "Home Assistant" "home.${rdomain}" "di:home-assistant")
+        (mkSite "Home Assistant" "home.${rdomain}" "sh:home-assistant")
         (mkSite "Linkding" "links.${rdomain}" "di:linkding")
         (mkSite "Papra" "documents.${rdomain}" "di:papra")
         (mkSite "Valetudo" "valetudo.${rdomain}" "di:valetudo")
@@ -39,14 +39,14 @@ let
         (mkSite "Navidrome" "music.${rdomain}" "di:navidrome")
         (mkSite "slskd" "soulseek.${rdomain}" "di:slskd")
         (mkSite "Sonarr" "sonarr.${rdomain}" "di:sonarr")
-        (mkSite "Immich" "photos.${rdomain}" "di:immich")
+        (mkSite "Immich" "photos.${rdomain}" "sh:immich")
       ];
     }
     {
       title = "Infrastructure";
       sites = [
         (mkSite "AdGuard Home" "adguard.${rdomain}" "di:adguard-home")
-        (mkSite "Pocket ID" "id.frahz.dev" "di:pocket-id")
+        (mkSite "Pocket ID" "id.frahz.dev" "sh:pocket-id")
         (mkSite "Scrutiny" "scrutiny.${rdomain}" "di:scrutiny")
         # (mkSite "Sugoi" "sugoi.${rdomain}" "https://sugoi.${rdomain}/assets/favicon.webp")
       ];
