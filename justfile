@@ -7,7 +7,7 @@ default:
 
 # update all inputs
 update:
-  nix flake update
+  nix flake update --commit-lock-file
 
 # deploy config to server
 [no-exit-message]
