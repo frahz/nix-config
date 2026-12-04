@@ -13,7 +13,6 @@ let
     "clngdbkpkpeebahjckkjfobafhncgmne" # stylus
     "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
     "nngceckbapebfimnlniiiahkandclblb" # Bitwarden
-    "pnidmkljnhbjfffciajlcpeldoljnidn" # Linkwarden
   ];
 in
 {

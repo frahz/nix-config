@@ -44,17 +44,6 @@ in
         exitNode.enable = true;
       };
     };
-    # containers = {
-    #   linkwarden = {
-    #     enable = true;
-    #     dataDir = "${cfg.storage}/containers/linkwarden/data";
-    #     postgres.dataDir = "${cfg.storage}/containers/linkwarden/pg_data";
-    #   };
-    #   freshrss = {
-    #     enable = true;
-    #     configDir = "${cfg.storage}/containers/freshrss/config";
-    #   };
-    # };
     services = {
       adguardhome.enable = true;
       caddy.enable = true;
