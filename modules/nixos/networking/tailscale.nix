@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  utils,
   ...
 }:
 let
@@ -9,6 +10,8 @@ let
   inherit (lib.types) bool nullOr path;
 
   cfg = config.casa.networking.tailscale;
+  lanInterface = config.casa.networking.interfaces."10-lan" or "";
+  lanDevice = "sys-subsystem-net-devices-${utils.escapeSystemdPath lanInterface}.device";
 in
 {
   options.casa.networking.tailscale = {
@@ -44,7 +47,31 @@ in
       ++ lib.optional cfg.exitNode.enable "--advertise-exit-node";
       # TODO: change this to take actual username
       extraSetFlags = [ "--operator=frahz" ] ++ lib.optional cfg.exitNode.enable "--advertise-exit-node";
-      useRoutingFeatures = mkIf cfg.isClient "client";
+      useRoutingFeatures =
+        if cfg.exitNode.enable && cfg.isClient then
+          "both"
+        else if cfg.exitNode.enable then
+          "server"
+        else
+          mkIf cfg.isClient "client";
+    };
+
+    systemd.services.tailscale-udp-gro = mkIf (cfg.exitNode.enable && lanInterface != "") {
+      description = "Configure UDP receive offload for the Tailscale exit node";
+      wantedBy = [ lanDevice ];
+      after = [ lanDevice ];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = utils.escapeSystemdExecArgs [
+          (lib.getExe pkgs.ethtool)
+          "-K"
+          lanInterface
+          "rx-udp-gro-forwarding"
+          "on"
+          "rx-gro-list"
+          "off"
+        ];
+      };
     };
   };
 }
