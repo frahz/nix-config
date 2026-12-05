@@ -186,11 +186,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796344412,
-        "narHash": "sha256-R++451mfhlAwCMDtYI0rlH1+0H2G+Mth3bpEUbfQjJI=",
+        "lastModified": 1796445223,
+        "narHash": "sha256-kkI6z+BWzgHxsYW2QF4v+8MCwuztTDwpwV66rXnGaOw=",
         "owner": "frahz",
         "repo": "paquetes",
-        "rev": "fa6195bd4776a062a07080b63fde1081f7bb0903",
+        "rev": "aeab46158516edd0eaa16e9725a6a85d113a75b7",
         "type": "github"
       },
       "original": {
