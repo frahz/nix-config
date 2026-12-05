@@ -10,7 +10,7 @@ in
     server = {
       enable = mkEnableOption "Server";
       storage = mkOption {
-        type = types.str;
+        type = types.nullOr types.str;
         default = null;
         description = "The storage location for data in this server";
       };
