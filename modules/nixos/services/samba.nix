@@ -55,7 +55,7 @@ in
           "usershare allow guests" = mkDefault "yes";
         };
       }
-      // mapAttrs (name: value: value // commonSettings) cfg.shares;
+      // mapAttrs (_: share: commonSettings // share) cfg.shares;
     };
   };
 }
