@@ -22,6 +22,10 @@ let
       UseDNS = true;
       UseRoutes = true;
     };
+    ipv6AcceptRAConfig = {
+      UseAutonomousPrefix = true;
+      UseRoutePrefix = true;
+    };
   };
 in
 {
