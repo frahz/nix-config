@@ -12,13 +12,15 @@ update:
 # deploy config to server
 [no-exit-message]
 deploy host goal="switch":
+  #!/usr/bin/env bash
+  set -euo pipefail
   nixos-rebuild {{ goal }} \
     --flake {{ flake }}#{{ host }} \
     --target-host {{ host }} \
     --build-host {{ host }} \
     {{ args }} \
     --use-substitutes \
-    |& nom --json
+    2>&1 | rom
 
 [group('dev')]
 [no-exit-message]

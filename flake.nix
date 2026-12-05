@@ -77,7 +77,7 @@
               config.formatter
               git
               just
-              nix-output-monitor
+              rom
               sops
               statix
               ssh-to-age
