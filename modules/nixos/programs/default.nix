@@ -7,11 +7,10 @@
     ./ghostty.nix
     ./graphical.nix
     ./hyprland
-    ./launcher.nix
     ./media.nix
+    ./noctalia.nix
     ./spicetify.nix
     ./themes.nix
-    ./waybar
     ./zed.nix
   ];
 }

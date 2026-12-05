@@ -10,19 +10,17 @@ let
   inherit (lib.lists) singleton;
   inherit (self.lib) toHyprconf;
   cfg = config.casa.programs.hyprland;
+  noctaliaIpc = "${lib.getExe config.hjem.users.frahz.programs.noctalia.package} msg";
   toLua = lib.generators.toLua { };
 in
 {
-  imports = [
-    ./hypridle.nix
-    ./hyprlock.nix
-  ];
-
   options.casa.programs.hyprland = {
-    enable = mkEnableOption "Enable Hyprland";
+    enable = mkEnableOption "Hyprland with the Noctalia desktop shell";
   };
 
   config = mkIf cfg.enable {
+    casa.programs.noctalia.enable = true;
+
     programs.hyprland = {
       enable = true;
       xwayland.enable = true;
@@ -42,8 +40,22 @@ in
           end)
 
           local cursorSize = ${toLua "22"}
-          local fuzzel = ${toLua (lib.getExe pkgs.fuzzel)}
-          local hyprlock = ${toLua (lib.getExe config.programs.hyprlock.package)}
+          local noctaliaIpc = ${toLua noctaliaIpc}
+
+          hl.layer_rule({
+            name = "noctalia-no-anim",
+            match = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" },
+            no_anim = true,
+          })
+
+          local workspaceNames = { "一", "二", "三", "四", "五", "六", "七", "八", "九", "〇" }
+          for workspace, name in ipairs(workspaceNames) do
+            hl.workspace_rule({
+              workspace = tostring(workspace),
+              default_name = name,
+              persistent = workspace <= 5,
+            })
+          end
 
         ''
         + builtins.readFile ./config.lua;

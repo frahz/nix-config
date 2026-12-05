@@ -39,6 +39,9 @@ hl.config({
       color = "rgba(00000099)",
     },
   },
+  render = {
+    cm_auto_hdr = 0,
+  },
   animations = {
     enabled = true,
   },
@@ -79,10 +82,12 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
 
-hl.bind("ALT + Space", hl.dsp.exec_cmd("fuzzel"))
-hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("BEMOJI_PICKER_CMD='" .. fuzzel .. " --dmenu' bemoji"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(hyprlock))
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("powermenu"))
+hl.bind("ALT + Space", hl.dsp.exec_cmd(noctaliaIpc .. " panel-toggle launcher"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctaliaIpc .. " panel-toggle launcher '/emo '"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(noctaliaIpc .. " session lock"))
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(noctaliaIpc .. " panel-toggle session"))
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(noctaliaIpc .. " volume-up 2%"))
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(noctaliaIpc .. " volume-down 2%"))
 
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("firefox"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("firefox --private-window"))
@@ -182,6 +187,5 @@ local function centeredFloatRule(name, match)
   })
 end
 
-centeredFloatRule("pwvucontrol", { class = "(com.saivert.pwvucontrol)" })
 centeredFloatRule("open-files", { initial_title = "(Open Files)" })
 centeredFloatRule("bluetooth-devices", { initial_title = "(Bluetooth Devices)" })

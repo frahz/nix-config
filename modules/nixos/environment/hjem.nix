@@ -30,7 +30,6 @@ in
     hjem.users.frahz = {
       packages = builtins.attrValues {
         inherit (pkgs)
-          bzmenu
           dconf
           feishin
           ffmpeg
@@ -38,13 +37,11 @@ in
           grim
           hyprland-preview-share-picker
           hyprpicker
-          iwmenu
           jellyfin-desktop
           libnotify
           nautilus
           newsflash
           obsidian
-          pwvucontrol
           satty
           slurp
           vesktop

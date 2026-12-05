@@ -158,6 +158,27 @@
         "type": "github"
       }
     },
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796393461,
+        "narHash": "sha256-6HOX1VaaED+4PUlTkJTtDDi7NO59TFObTVfbjsy11fc=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "16e4fbe501dfc93813905a981a6b9e8724870577",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "main",
+        "repo": "noctalia",
+        "type": "github"
+      }
+    },
     "nvim-flake": {
       "inputs": {
         "mnw": "mnw",
@@ -227,6 +248,7 @@
         "hjem": "hjem",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
+        "noctalia": "noctalia",
         "nvim-flake": "nvim-flake",
         "paquetes": "paquetes",
         "privado": "privado",

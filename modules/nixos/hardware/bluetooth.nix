@@ -18,7 +18,7 @@ in
       description = "Whether or not the system has bluetooth support";
     };
     system.bluetooth = {
-      enable = mkEnableOption "Should the device load bluetooth drivers and enable blueman";
+      enable = mkEnableOption "Bluetooth support";
       experimental = mkEnableOption "Enable experimental features in Bluez";
     };
   };
@@ -31,11 +31,6 @@ in
           Experimental = sys.bluetooth.experimental;
         };
       };
-    };
-
-    # https://wiki.nixos.org/wiki/Bluetooth
-    services.blueman = {
-      inherit (config.casa.profiles.graphical) enable;
     };
   };
 }
