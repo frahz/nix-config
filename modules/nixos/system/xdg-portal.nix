@@ -5,10 +5,12 @@
   ...
 }:
 let
-  inherit (lib) mkDefault;
+  inherit (lib) mkDefault mkIf;
   inherit (lib.lists) singleton;
 in
 {
+  services.oo7.enable = config.casa.profiles.graphical.enable;
+
   xdg.portal = {
     enable = mkDefault config.casa.profiles.graphical.enable;
     xdgOpenUsePortal = true;
@@ -18,7 +20,7 @@ in
         "hyprland"
         "gtk"
       ];
-      "org.freedesktop.impl.portal.Secret" = singleton "gnome-keyring";
+      "org.freedesktop.impl.portal.Secret" = mkIf config.services.oo7.enable (singleton "oo7-portal");
     };
 
     extraPortals = singleton pkgs.xdg-desktop-portal-gtk;

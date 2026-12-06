@@ -19,12 +19,7 @@ in
     soteria.enable = config.casa.profiles.graphical.enable;
 
     pam = mkIf config.casa.profiles.graphical.enable {
-      services = {
-        greetd = {
-          enableGnomeKeyring = true;
-          gnupg.enable = true;
-        };
-      };
+      services.greetd.gnupg.enable = true;
     };
 
     sudo = {
