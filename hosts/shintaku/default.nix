@@ -31,6 +31,7 @@
       caddy.enable = true;
       linkding = {
         enable = true;
+        enableSnapshots = true;
         domain = "links.iatze.cc";
       };
       pocket-id.enable = true;

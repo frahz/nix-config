@@ -1,7 +1,9 @@
 {
   self,
+  inputs',
   lib,
   config,
+  pkgs,
   ...
 }:
 let
@@ -13,11 +15,15 @@ let
   issuer = removeSuffix "/" cfg.oidc.discoveryEndpoint;
 in
 {
-  options.casa.services.linkding = mkServiceOption "linkding" {
-    port = 9090;
-    domain = "links.${rdomain}";
-    oidc.discoveryEndpoint = "https://${config.casa.services.pocket-id.domain}";
-  };
+  options.casa.services.linkding =
+    mkServiceOption "linkding" {
+      port = 9090;
+      domain = "links.${rdomain}";
+      oidc.discoveryEndpoint = "https://${config.casa.services.pocket-id.domain}";
+    }
+    // {
+      enableSnapshots = lib.mkEnableOption "server-side bookmark snapshots";
+    };
 
   config = mkIf cfg.enable {
     sops.secrets.linkding = mkSecret {
@@ -47,6 +53,13 @@ in
       }
       // optionalAttrs (cfg.oidc.clientId != "") {
         OIDC_RP_CLIENT_ID = cfg.oidc.clientId;
+      }
+      // optionalAttrs cfg.enableSnapshots {
+        LD_ENABLE_SNAPSHOTS = "True";
+        LD_SINGLEFILE_PATH = lib.getExe inputs'.paquetes.packages.single-file-cli;
+        # Clear the default arguments for the Docker image's bundled extension.
+        LD_SINGLEFILE_UBLOCK_OPTIONS = "";
+        LD_SINGLEFILE_OPTIONS = "--browser-headless --browser-executable-path=${lib.getExe pkgs.chromium}";
       };
     };
 
