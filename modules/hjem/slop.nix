@@ -5,12 +5,17 @@
   ...
 }:
 let
-  cfg = config.casa.profiles.development;
+  inherit (config.casa.profiles) development graphical;
 in
 {
-  config = lib.mkIf cfg.enable {
-    hjem.users.frahz.packages = builtins.attrValues {
-      inherit (pkgs) codex pi-coding-agent;
-    };
-  };
+  config = lib.mkMerge [
+    (lib.mkIf development.enable {
+      hjem.users.frahz.packages = builtins.attrValues {
+        inherit (pkgs) codex pi-coding-agent;
+      };
+    })
+    (lib.mkIf graphical.enable {
+      hjem.users.frahz.packages = [ pkgs.paseo-desktop ];
+    })
+  ];
 }
