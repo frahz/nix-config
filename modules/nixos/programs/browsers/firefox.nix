@@ -8,31 +8,6 @@ let
   inherit (lib.lists) singleton;
 
   cfg = config.casa.profiles.graphical;
-  settings = {
-    "app.normandy.enabled" = false;
-    "app.normandy.api_url" = "";
-    "app.shield.optoutstudies.enabled" = false;
-    "browser.discovery.enabled" = false;
-    "browser.ping-centre.telemetry" = false;
-    "browser.startup.page" = 3;
-    "dom.private-attribution.submission.enabled" = false;
-    "experiments.enabled" = false;
-    "experiments.manifest.uri" = "";
-    "experiments.supported" = false;
-    "toolkit.coverage.endpoint.base" = "";
-    "toolkit.coverage.opt-out" = true;
-    "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-    "toolkit.telemetry.archive.enabled" = false;
-    "toolkit.telemetry.coverage.opt-out" = true;
-    "toolkit.telemetry.enabled" = false;
-    "toolkit.telemetry.server" = "data:,";
-    "toolkit.telemetry.unified" = false;
-  };
-  userJs = lib.concatStringsSep "\n" (
-    lib.mapAttrsToList (
-      name: value: "user_pref(${builtins.toJSON name}, ${builtins.toJSON value});"
-    ) settings
-  );
 in
 {
   config = lib.mkIf cfg.enable {
@@ -82,18 +57,46 @@ in
       packages = singleton pkgs.firefox;
 
       files = {
-        ".mozilla/firefox/profiles.ini".text = ''
-          [General]
-          StartWithLastProfile=1
-          Version=2
-
-          [Profile0]
-          Default=1
-          IsRelative=1
-          Name=frahz
-          Path=frahz
-        '';
-        ".mozilla/firefox/frahz/user.js".text = userJs + "\n";
+        ".mozilla/firefox/profiles.ini" = {
+          generator = lib.generators.toINI { };
+          value = {
+            General = {
+              StartWithLastProfile = 1;
+              Version = 2;
+            };
+            Profile0 = {
+              Default = 1;
+              IsRelative = 1;
+              Name = "frahz";
+              Path = "frahz";
+            };
+          };
+        };
+        ".mozilla/firefox/frahz/user.js" = {
+          generator = lib.concatMapAttrsStringSep "" (
+            name: value: "user_pref(${builtins.toJSON name}, ${builtins.toJSON value});\n"
+          );
+          value = {
+            "app.normandy.enabled" = false;
+            "app.normandy.api_url" = "";
+            "app.shield.optoutstudies.enabled" = false;
+            "browser.discovery.enabled" = false;
+            "browser.ping-centre.telemetry" = false;
+            "browser.startup.page" = 3;
+            "dom.private-attribution.submission.enabled" = false;
+            "experiments.enabled" = false;
+            "experiments.manifest.uri" = "";
+            "experiments.supported" = false;
+            "toolkit.coverage.endpoint.base" = "";
+            "toolkit.coverage.opt-out" = true;
+            "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+            "toolkit.telemetry.archive.enabled" = false;
+            "toolkit.telemetry.coverage.opt-out" = true;
+            "toolkit.telemetry.enabled" = false;
+            "toolkit.telemetry.server" = "data:,";
+            "toolkit.telemetry.unified" = false;
+          };
+        };
         ".mozilla/firefox/frahz/chrome/userChrome.css".text = /* css */ ''
           /* Restore the pre-Nova dark palette for tab groups and their address-bar badges. */
           :root {
