@@ -36,6 +36,8 @@ in
   };
 
   config = mkIf cfg.enable {
+    networking.firewall.trustedInterfaces = [ config.services.tailscale.interfaceName ];
+
     services.tailscale = {
       enable = true;
       package = pkgs.tailscale;
