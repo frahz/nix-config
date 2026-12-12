@@ -95,43 +95,25 @@ in
         '';
         ".mozilla/firefox/frahz/user.js".text = userJs + "\n";
         ".mozilla/firefox/frahz/chrome/userChrome.css".text = /* css */ ''
+          /* Restore the pre-Nova dark palette for tab groups and their address-bar badges. */
+          :root {
+            --tab-group-blue: light-dark(var(--color-blue-50), oklch(0.83 0.17 260)) !important;
+            --tab-group-cyan: light-dark(var(--color-cyan-50), oklch(0.83 0.11 205)) !important;
+            --tab-group-gray: light-dark(var(--color-gray-55), #99a6b4) !important;
+            --tab-group-green: light-dark(var(--color-green-50), oklch(0.83 0.14 145)) !important;
+            --tab-group-orange: light-dark(var(--color-orange-50), oklch(0.86 0.14 50)) !important;
+            --tab-group-pink: light-dark(var(--color-pink-50), oklch(0.83 0.14 0)) !important;
+            --tab-group-purple: light-dark(var(--color-purple-50), oklch(0.83 0.14 315)) !important;
+            --tab-group-red: light-dark(var(--color-red-50), oklch(0.83 0.14 15)) !important;
+            --tab-group-yellow: light-dark(var(--color-yellow-50), oklch(0.86 0.14 90)) !important;
+          }
+
           .tab-group-label {
-            /* Don't change the text color or add an outline when tab groups are collapsed (makes the above usable) */
-            tab-group[collapsed] > .tab-group-label-container & {
-              /* Don't invert the color of tab groups when they're collapsed */
-              background-color: var(--tab-group-color) !important;
-              color: light-dark(
-                var(--tab-group-color-pale),
-                var(--tab-group-label-text-dark)
-              ) !important;
-              outline: none !important;
-            }
-
-            /* Hide labels when vertical tabs sidebar isn't expanded */
-            #tabbrowser-tabs[orient="vertical"]:not([expanded]) & {
-              &::first-letter {
-                font-size: 0px !important;
-              }
-            }
+            --tab-group-background-color-hover: var(--tab-group-background-color);
           }
 
-          /* Don't invert the color of tab groups when shown as suggestion in url bar */
-          .urlbarView-row[has-action]:is(
-            [type="switchtab"],
-            [type="remotetab"],
-            [type="clipboard"]
-          ) > .urlbarView-row-inner
-            > .urlbarView-no-wrap
-            > .urlbarView-action.urlbarView-tabGroup {
-            background-color: var(--tab-group-color) !important;
-          }
-
-          @media not -moz-pref("browser.nova.enabled") {
-            .urlbarView-action-btn {
-              &[data-action^="tabgroup-"] {
-                background-color: var(--tab-group-color) !important;
-              }
-            }
+          #tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-group-label {
+            color: transparent !important;
           }
         '';
       };
