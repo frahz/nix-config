@@ -15,6 +15,7 @@ in
       };
     })
     (lib.mkIf graphical.enable {
+      environment.sessionVariables.PASEO_HOME = "$HOME/.local/state/paseo";
       hjem.users.frahz.packages = [ pkgs.paseo-desktop ];
     })
   ];
