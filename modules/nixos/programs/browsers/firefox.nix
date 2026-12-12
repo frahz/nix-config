@@ -56,8 +56,8 @@ in
     hjem.users.frahz = {
       packages = singleton pkgs.firefox;
 
-      files = {
-        ".mozilla/firefox/profiles.ini" = {
+      xdg.config.files = {
+        "mozilla/firefox/profiles.ini" = {
           generator = lib.generators.toINI { };
           value = {
             General = {
@@ -72,7 +72,7 @@ in
             };
           };
         };
-        ".mozilla/firefox/frahz/user.js" = {
+        "mozilla/firefox/frahz/user.js" = {
           generator = lib.concatMapAttrsStringSep "" (
             name: value: "user_pref(${builtins.toJSON name}, ${builtins.toJSON value});\n"
           );
@@ -97,7 +97,7 @@ in
             "toolkit.telemetry.unified" = false;
           };
         };
-        ".mozilla/firefox/frahz/chrome/userChrome.css".text = /* css */ ''
+        "mozilla/firefox/frahz/chrome/userChrome.css".text = /* css */ ''
           /* Restore the pre-Nova dark palette for tab groups and their address-bar badges. */
           :root {
             --tab-group-blue: light-dark(var(--color-blue-50), oklch(0.83 0.17 260)) !important;
