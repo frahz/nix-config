@@ -5,6 +5,21 @@ keys:
     - &inari age14mh9wkwm9jvc5j05fyv9u4uex0ggj2rcgyu8nq5fmax69vktyytqxsusw3
     - &shintaku age15ym4xklaw8jffpm4u09yhnyvhg6sxrc6f4q97u02nsgrjyzpnqsslw0mdh
 creation_rules:
+    - path_regex: ^secrets/([^/]+/)*chibi\.yaml$
+      key_groups:
+          - age:
+              - *frahz
+              - *chibi
+    - path_regex: ^secrets/([^/]+/)*inari\.yaml$
+      key_groups:
+          - age:
+              - *frahz
+              - *inari
+    - path_regex: ^secrets/([^/]+/)*shintaku\.yaml$
+      key_groups:
+          - age:
+              - *frahz
+              - *shintaku
     - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
       key_groups:
           - age:

@@ -1,6 +1,7 @@
 {
   imports = [
     ../base
+    ./backup.nix
     ./boot
     ./catppuccin.nix
     ./containers

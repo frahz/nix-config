@@ -16,6 +16,13 @@
       };
       oracle.enable = true;
     };
+    backup = {
+      enable = true;
+      jobs = {
+        linkding.enable = true;
+        pocket-id.enable = true;
+      };
+    };
     hardware = {
       cpu = null;
       gpu = null;

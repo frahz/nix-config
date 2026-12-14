@@ -13,6 +13,7 @@ let
   cfg = config.casa.services.linkding;
   rdomain = config.networking.domain;
   issuer = removeSuffix "/" cfg.oidc.discoveryEndpoint;
+  inherit (config.services.linkding) dataDir;
 in
 {
   options.casa.services.linkding =
@@ -26,6 +27,27 @@ in
     };
 
   config = mkIf cfg.enable {
+    casa.backup.jobs.linkding = {
+      paths = [ dataDir ];
+      exclude = [
+        "${dataDir}/db.sqlite3"
+        "${dataDir}/db.sqlite3-*"
+        "${dataDir}/tasks.sqlite3"
+        "${dataDir}/tasks.sqlite3-*"
+      ];
+      # Restore staged db.sqlite3 and tasks.sqlite3 (if present) to dataDir.
+      # Verify by opening a saved snapshot.
+      prepare = ''
+        cd -- "$BACKUP_STAGING"
+        ${lib.getExe pkgs.sqlite} -batch -readonly -cmd '.timeout 30000' \
+          ${lib.escapeShellArg "${dataDir}/db.sqlite3"} '.backup db.sqlite3'
+        if [ -f ${lib.escapeShellArg "${dataDir}/tasks.sqlite3"} ]; then
+          ${lib.getExe pkgs.sqlite} -batch -readonly -cmd '.timeout 30000' \
+            ${lib.escapeShellArg "${dataDir}/tasks.sqlite3"} '.backup tasks.sqlite3'
+        fi
+      '';
+    };
+
     sops.secrets.linkding = mkSecret {
       file = "linkding";
       key = "env";
