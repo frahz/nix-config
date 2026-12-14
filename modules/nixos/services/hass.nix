@@ -76,16 +76,6 @@ in
           latitude = "!secret latitude";
           longitude = "!secret longitude";
         };
-        # TODO: remove down the line due to HA deprecating for some reason
-        http = {
-          server_port = cfg.port;
-          use_x_forwarded_for = true;
-          trusted_proxies = [
-            "100.87.38.99"
-            "127.0.0.1"
-            "::1"
-          ];
-        };
         frontend = {
           themes = "!include_dir_merge_named themes";
         };
