@@ -48,6 +48,7 @@ in
     (mkIf (cfg.loader == "systemd-boot") {
       boot.loader.systemd-boot = {
         enable = true;
+        bootCounting.enable = true;
         configurationLimit = 10;
         editor = false;
       };
